@@ -20,40 +20,28 @@ use super::bnd4::{BND4Entry, BND4EntryHeader, BND4Header};
 /// BDF4 header (0x30 bytes) at the start of the data file.
 /// Mirrors fields of the BHF4 header, but they don't always match it, and nothing depends on them.
 #[derive(Debug, Clone, Default)]
-pub struct BDF4Header {
-    pub _magic: [u8;4], // b"BDF4"
- 
+pub struct BDF4Header { 
+    pub signature: [u8;8], // ascii encoded
+
     pub unk04: bool,
     pub unk05: bool,
-    pub _pad1: [u8;3], // b'\0'*3
  
     pub big_endian: bool,
     pub bit_big_endian: bool, // stored inverted
-    pub _pad2: u8, // b'\0'
-    pub _reserved1: u32, // b'\0'*4
  
     pub _header_size: u64, // asserted [0x30, 0x40], 0x40 is probably just a mistake
-    pub signature: [u8;8], // ascii encoded
-    pub _reserved2: u64, // b'\0'*8
-    pub _reserved3: u64, // b'\0'*8
 }
  
 impl BDF4Header {
     /// Builds the BDF4 header that matches a BHF4 header.
     pub fn from_bhf(bhf: &BHF4Header) -> Self {
         Self {
-            _magic: *b"BDF4",
             unk04: bhf.unk04,
             unk05: bhf.unk05,
-            _pad1: [0u8;3],
             big_endian: bhf.big_endian,
             bit_big_endian: bhf.bit_big_endian,
-            _pad2: 0,
-            _reserved1: 0,
             _header_size: 0x30,
             signature: bhf.signature,
-            _reserved2: 0,
-            _reserved3: 0,
         }
     }
 }
@@ -83,18 +71,12 @@ impl IO for BDF4Header {
         reader.assert::<u64>(0u64)?;
  
         Ok(Self {
-            _magic: *b"BDF4",
             unk04,
             unk05,
-            _pad1: [0u8;3],
             big_endian,
             bit_big_endian,
-            _pad2: 0,
-            _reserved1: 0,
             _header_size: header_size,
             signature,
-            _reserved2: 0,
-            _reserved3: 0,
         })
     }
  
@@ -128,28 +110,20 @@ impl IO for BDF4Header {
 /// "headers end" field is always zero.
 #[derive(Debug, Clone, Default)]
 pub struct BHF4Header {
-    _magic: [u8;4], // b"BHF4"
-
     pub unk04: bool,
     pub unk05: bool,
-    _pad1: [u8;2], // b'\0'*2
 
-    _pad2: u8, // b'\0'
     pub big_endian: bool,
     pub bit_big_endian: bool, // stored inverted
-    _pad3: u8, // b'\0'
 
     pub entry_count: u32,
-    _header_size: u64, // asserted 0x40
     pub signature: [u8;8], // ascii encoded
     pub entry_header_size: u64,
-    _headers_end: u64, // asserted 0 (BND4 stores a real value here, BXF4 doesn't)
+    //_headers_end: u64, // asserted 0 (BND4 stores a real value here, BXF4 doesn't)
 
     pub unicode: bool,
     pub flags: BinderFlags,
     pub extended: u8, // asserted [0, 4]
-    _pad4: u8, // b'\0'
-    _reserved: u32, // b'\0'*4
 
     pub hash_table_offset: u64,  // only non-zero if `extended = 4`
 }
@@ -193,14 +167,6 @@ impl IO for BHF4Header {
         let hash_table_offset = reader.read_u64()?;
 
         Ok(Self {
-            _magic: *b"BHF4",
-            _pad1: *b"\0\0",
-            _pad2: 0u8,
-            _pad3: 0u8,
-            _pad4: 0u8,
-            _header_size: 0x40u64,
-            _headers_end: 0u64,
-            _reserved: 0,
             unk04,
             unk05,
             big_endian,
@@ -267,14 +233,6 @@ impl BXF4 {
 
         Self {
             header: BHF4Header {
-                _magic: *b"BHF4",
-                _pad1: *b"\0\0",
-                _pad2: 0u8,
-                _pad3: 0u8,
-                _pad4: 0u8,
-                _header_size: 0x40u64,
-                _headers_end: 0u64,
-                _reserved: 0,
                 unk04,
                 unk05,
                 big_endian: false,

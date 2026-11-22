@@ -8,10 +8,6 @@ use crate::errors::{BinaryReaderError, BinaryWriterError, FerrisoulsError};
 
 #[derive(Debug, Clone)]
 pub struct BNDHeader {
-    _magic: [u8;4], // asserted b"BND\0"
-    unk1: u16, // asserted 0xFFFF
-    unk2: u16, // asserted 0
-
     version: i32, //internal version?
     file_size: u32,
 
@@ -20,8 +16,6 @@ pub struct BNDHeader {
 
     format0: u16,
     format1: u16,
-
-    _pad: i32, // asserted 0
 }
 
 impl IO for BNDHeader {
@@ -48,16 +42,12 @@ impl IO for BNDHeader {
 
         Ok(
             Self {
-                _magic: *b"BND\0",
-                unk1: 0xFFFFu16,
-                unk2: 0u16,
                 version,
                 file_size,
                 entry_count,
                 root_path_offset,
                 format0,
                 format1,
-                _pad: 0i32,
             }
         )
     }

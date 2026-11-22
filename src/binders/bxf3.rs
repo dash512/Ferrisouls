@@ -17,18 +17,14 @@ use super::{BinderFlags, EntryFlags};
 ///BDF3 header (0x10 bytes) at the start of the data file.
 #[derive(Debug, Clone, Default)]
 pub struct BDF3Header {
-    _magic: [u8;4], // b"BDF3"
     pub signature: [u8;8], // ascii encoded
-    _reserved: u32 // b'\0'*4
 }
  
 impl BDF3Header {
     /// Builds the BDF3 header that matches a BHF3 header.
     pub fn from_bhf(bhf: &BHF3Header) -> Self {
         Self {
-            _magic: *b"BDF3",
             signature: bhf.signature,
-            _reserved: 0,
         }
     }
 }
@@ -44,9 +40,7 @@ impl IO for BDF3Header {
         reader.assert::<i32>(0i32)?;
  
         Ok(Self { 
-            _magic: *b"BDF3", 
             signature, 
-            _reserved: 0 
         })
     }
  
@@ -65,7 +59,6 @@ impl IO for BDF3Header {
 ///BHF3 header (0x18 bytes) at the start of the header file.
 #[derive(Debug, Clone, Default)]
 pub struct BHF3Header {
-    _magic: [u8;4], // asserted b"BHF3"
     pub signature: [u8;8], // ascii encoded timestamp / version
 
     pub big_endian: bool,
@@ -107,7 +100,6 @@ impl IO for BHF3Header {
 
         Ok(
             Self {
-                _magic: *b"BHF3",
                 signature, 
                 big_endian, 
                 bit_big_endian, 
@@ -141,8 +133,6 @@ impl IO for BHF3Header {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct BXF3EntryHeader {
     pub flags: EntryFlags,
-
-    _pad: [u8;3], // b'\0'*3
 
     pub compressed_size: i32,
     pub data_offset: u32,
@@ -181,7 +171,6 @@ impl BXF3EntryHeader {
 
         Ok(Self {
             flags,
-            _pad: [0u8;3],
             compressed_size,
             data_offset,
             entry_id,
@@ -241,7 +230,6 @@ impl BXF3 {
     pub fn new(flags: BinderFlags, signature: [u8;8]) -> Self {
         Self {
             header: BHF3Header {
-                _magic: *b"BHF3",
                 signature,
                 big_endian: false,
                 bit_big_endian: false,

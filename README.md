@@ -42,8 +42,8 @@
 | DRB | ✅ |
 | EDD | ⁉️ |
 | EDGE | ❌ |
-| EMELD | ❌ |
-| EMEVD | ⚠️ |
+| EMELD | ✅ |
+| EMEVD | ✅ |
 | ENFL | ⁉️ |
 | ESD | ⚠️ |
 | F2TR | ⁉️ |

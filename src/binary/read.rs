@@ -118,11 +118,6 @@ impl<'a> BinaryReader<'a> {
         }
     }
 
-    #[deprecated(note = "use `BinaryReader::new`")]
-    pub fn from(data: &'a [u8], big_endian: bool, varint_long: bool) -> Self {
-        Self::new(data, big_endian, varint_long)
-    }
-
     //region Position
 
     #[inline]

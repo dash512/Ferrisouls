@@ -12,20 +12,14 @@ use super::{BinderFlags, EntryFlags, FerrisoulsError, hash_table::BinderHashTabl
 
 #[derive(Debug, Clone, Default)]
 pub struct BND4Header {
-    _magic: [u8;4], // asserted b"BND4"
-
-    unk04: bool, // asserted 0
-    unk05: bool, // asserted 0
-    _pad1: u16, // b'\0'*2
-
-    _pad2: u8, // b'\0'
     pub big_endian: bool,
     pub bit_big_endian: bool,
-    _pad3: u8, // b'\0'
+
+    pub unk04: bool,
+    pub unk05: bool,
 
     pub entry_count: u32,
     // NOTE: No `file_size` in V4.
-    _header_size: u64, // asserted 0x40
     pub signature: [u8;8], // ascii encoded
     pub entry_header_size: u64,
     pub headers_end: u64,
@@ -33,8 +27,6 @@ pub struct BND4Header {
     pub unicode: bool,
     pub flags: BinderFlags,
     pub extended: u8, // asserted [0, 1, 4, 128]
-    _pad4: u8, // b'\0'
-    reserved: u32, // b'\0'*4
 
     pub hash_table_offset: u64 // only non-zero if `extended = 4` - Grimrukh
 }
@@ -57,7 +49,7 @@ impl IO for BND4Header {
 
         let entry_count = reader.read_u32()?;
 
-        let header_size = reader.assert::<u64>(0x40u64)?;
+        reader.assert::<u64>(0x40u64)?; //header size
 
         let signature = reader.read_bytes(8)?
             .try_into()
@@ -77,24 +69,17 @@ impl IO for BND4Header {
         let hash_table_offset = reader.read_u64()?;
 
         Ok(Self {
-            _magic: *b"BND4",
-            unk04,
-            unk05,
-            _pad1: 0u16,
-            _pad2: 0u8,
             big_endian,
             bit_big_endian,
-            _pad3: 0u8,
+            unk04,
+            unk05,
             entry_count,
-            _header_size: header_size,
             signature,
             entry_header_size,
             headers_end,
             unicode,
             flags,
             extended,
-            _pad4: 0u8,
-            reserved: 0u32,
             hash_table_offset,
         })
     }
@@ -104,8 +89,8 @@ impl IO for BND4Header {
 
         writer.write_bytes(b"BND4")?;
 
-        writer.write_boolean(self.unk04)?;
-        writer.write_boolean(self.unk05)?;
+        writer.write_boolean(false)?;
+        writer.write_boolean(false)?;
         writer.pad(2)?;
 
         writer.pad(1)?;
@@ -160,9 +145,6 @@ impl BND4Header {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct BND4EntryHeader {
     pub flags: EntryFlags,
-
-    _pad: [u8;3], // b'\0'*3
-    _marker: i32, // asserted -1
     
     pub compressed_size: i64,
     pub uncompressed_size: Option<i64>,
@@ -174,7 +156,6 @@ pub struct BND4EntryHeader {
     
     // Only when format == NAMES_1.
     pub names1_id: Option<i32>,
-    pub _names1_pad: Option<i32>, // always 0
 }
 
 impl BND4EntryHeader {
@@ -183,7 +164,7 @@ impl BND4EntryHeader {
 
         reader.assert_bytes(b"\0\0\0")?; //_pad1
 
-        let marker = reader.assert::<i32>(-1i32)?;
+        reader.assert::<i32>(-1i32)?; //_marker
 
         let compressed_size = reader.read_i64()?;
 
@@ -222,15 +203,12 @@ impl BND4EntryHeader {
 
         Ok(Self {
             flags,
-            _pad: [0u8;3],
-            _marker: marker,
             compressed_size,
             uncompressed_size,
             data_offset,
             entry_id,
             name_offset,
             names1_id,
-            _names1_pad: names1_pad,
         })
     }
 
@@ -262,7 +240,7 @@ impl BND4EntryHeader {
 
         if format == BinderFlags::HAS_NAMES_1 {
             writer.write_i32(self.names1_id.ok_or_else(|| format!("BND4 entry {} requires a Names1 ID.", index))?)?;
-            writer.write_i32(self._names1_pad.unwrap_or(0))?;
+            writer.write_i32(0)?;
         }
 
         Ok(())

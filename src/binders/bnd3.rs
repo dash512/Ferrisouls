@@ -8,20 +8,16 @@ use crate::errors::{BinaryReaderError, BinaryWriterError, FerrisoulsError};
 
 #[derive(Debug, Clone)]
 pub struct BND3Header {
-    _magic: [u8;4], // asserted b"BND3"
     pub signature: [u8;8], // ascii encoded string
 
     pub flags: BinderFlags,//u8
     pub bit_big_endian: bool,
     pub big_endian: bool,
 
-    _pad: u8, // b'\0'
-
     pub entry_count: i32,
     pub entry_headers_end: i32,
     
     pub unk2: u32, // b'\0'*4
-    pub reserved: [u8;4] // b'\0'*4
 }
 
 impl IO for BND3Header {
@@ -50,22 +46,19 @@ impl IO for BND3Header {
         let entry_headers_end = reader.read_i32()?;
 
         let unk2 = reader.read_u32()?; // sometimes 0x80000000 in DeS, else always 0
-        reader.assert_bytes(b"\0\0\0\0")?;
+        reader.assert_bytes(b"\0\0\0\0")?; // reserved
 
         //entry data:...
 
         Ok(
             Self {
-                _magic: *b"BND3",
                 signature,
                 flags,
                 bit_big_endian,
                 big_endian,
-                _pad: 0u8,
                 entry_count,
                 entry_headers_end,
                 unk2,
-                reserved: [0u8;4],
             }
         )
     }
@@ -100,15 +93,13 @@ impl IO for BND3Header {
 pub struct BND3EntryHeader {
     pub flags: EntryFlags,
 
-    _pad1: [u8; 3],
-
     pub compressed_size: u32,
+    pub uncompressed_size: Option<u32>,
 
     pub data_offset: VariableUInt, // u64 when LONG_OFFSETS else u32
 
     pub entry_id: Option<i32>, // optional; -1 when not given.
     pub name_offset: Option<u32>, // offset to shift-jis encoded entry name
-    pub uncompressed_size: Option<u32>,
 }
 
 impl BND3EntryHeader {
@@ -146,7 +137,6 @@ impl BND3EntryHeader {
         Ok(
             Self {
                 flags,
-                _pad1: [0u8;3],
                 compressed_size,
                 data_offset,
                 entry_id,
