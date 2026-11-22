@@ -204,9 +204,7 @@ impl IO for Param {
     }
 
     ///Serializes file data to a writer.
-    fn into_writer(&mut self) -> Result<BinaryWriter, BinaryWriterError> {
-        let mut writer = BinaryWriter::default();
-
+    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError> {
         let applied = self.applied_paramdef.as_ref().ok_or_else(|| "Params cannot be written without applying a paramdef.")?;
 
         writer.big_endian = self.big_endian;
@@ -260,7 +258,7 @@ impl IO for Param {
 
         if !self.headerless_rows {
             for (i, row) in self.rows.iter().enumerate() {
-                row.write_header(&mut writer, self, i)
+                row.write_header(writer, self, i)
                     ;
             }
         }
@@ -279,7 +277,7 @@ impl IO for Param {
         }
 
         for (i, row) in self.rows.iter().enumerate() {
-            row.write_cells(&mut writer, self, i)
+            row.write_cells(writer, self, i)
                 ;
         }
 
@@ -296,7 +294,7 @@ impl IO for Param {
         if !self.unnamed_rows && !self.headerless_rows {
             writer.write_i16(0); // null string
             for (i, row) in self.rows.iter().enumerate() {
-                row.write_name(&mut writer, self, i, &mut string_offsets)
+                row.write_name(writer, self, i, &mut string_offsets)
                     ;
             }
 
@@ -304,7 +302,7 @@ impl IO for Param {
             writer.write_i16(0); // useless padding at the end
         }
 
-        Ok(writer)
+        Ok(())
     }
 
 }
@@ -460,17 +458,16 @@ impl IO for ParamBND {
         })
     }
 
-    fn into_writer(&mut self) -> Result<BinaryWriter, BinaryWriterError> {
-        let mut writer = BinaryWriter::default();
+    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError> {
         let mut bnd = BND4 {
             header: self.header.clone(),
             entries: self.iter_mut()
                 .map(|e| e.to_entry())
                 .collect::<Result<Vec<_>, _>>()?
         };
-        bnd.to_writer(&mut writer)?;
+        bnd.to_writer(writer)?;
 
-        Ok(writer)
+        Ok(())
     }
 
 }

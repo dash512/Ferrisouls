@@ -9,21 +9,16 @@ pub use read::BinaryReader;
 pub use write::BinaryWriter;
 pub use misc::{ByteOrder, VariableUInt};
 
-use zstd::zstd_safe::WriteBuf;
-use crate::binders::bnd4::BND4;
 use crate::dcx::{Compress, CompressSettings, DCXType, Decompress};
-use crate::errors::{BinaryReaderError, BinaryWriterError, FerrisoulsError};
+use crate::errors::{BinaryReaderError, BinaryWriterError};
 use std::{fs::File, io::{Read, Write}, path::Path};
 
 
 pub trait IO {
     //Read
 
-    ///Create new `Self` from a binary reader. Unimplemented by default. Will panic if called from any other
-    ///read methods without being implemented.
-    fn from_reader(reader: &mut BinaryReader) -> Result<Self, BinaryReaderError> where Self: Sized {
-        unimplemented!()
-    }
+    ///Create new `Self` from a binary reader. 
+    fn from_reader(reader: &mut BinaryReader) -> Result<Self, BinaryReaderError> where Self: Sized;
 
     fn from_bytes(data: &[u8]) -> Result<Self, BinaryReaderError>
     where Self: Sized {
@@ -56,16 +51,10 @@ pub trait IO {
 
     //Write
 
-    ///Append self to existing binary writer. Unimplemented by default. Will panic if called from any other
-    ///write methods without being implemented.
-    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError> {
-        unimplemented!()
-    }
+    ///Append self to existing binary writer.
+    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError>;
 
     ///Return new binary writer using self implementation.  
-    ///Some structs may only implement `into_writer` and not `to_writer`.
-    ///This is usually done when you want a "top-level" data structure 
-    ///where a bunch of children get appended to it with their own `to_writer`
     fn into_writer(&mut self) -> Result<BinaryWriter, BinaryWriterError> {
         let mut writer = BinaryWriter::default();
         self.to_writer(&mut writer)?;
@@ -109,10 +98,7 @@ pub trait SplitIO {
     //Read
 
     ///Create new `Self` from a header reader and a data reader. Unimplemented by default.
-    fn from_readers(bhd: &mut BinaryReader, bdt: &mut BinaryReader) -> Result<Self, BinaryReaderError>
-    where Self: Sized {
-        unimplemented!()
-    }
+    fn from_readers(bhd: &mut BinaryReader, bdt: &mut BinaryReader) -> Result<Self, BinaryReaderError> where Self: Sized;
 
     fn from_bytes(bhd: &[u8], bdt: &[u8]) -> Result<Self, BinaryReaderError>
     where Self: Sized {
@@ -149,11 +135,9 @@ pub trait SplitIO {
     //Write
 
     ///Return new `(bhd, bdt)` binary writers using self implementation. Unimplemented by default.
-    fn to_writers(&mut self, bhd: &mut BinaryWriter, bdt: &mut BinaryWriter) -> Result<(), BinaryWriterError> {
-        unimplemented!()
-    }
+    fn to_writers(&mut self, bhd: &mut BinaryWriter, bdt: &mut BinaryWriter) -> Result<(), BinaryWriterError>;
 
-    ///Return new `(bhd, bdt)` binary writers using self implementation. Panics if `to_writers is unimplemented.`
+    ///Return new `(bhd, bdt)` binary writers using self implementation.
     fn into_writers(&mut self) -> Result<(BinaryWriter, BinaryWriter), BinaryWriterError> {
         let mut bhd = BinaryWriter::default();
         let mut bdt = BinaryWriter::default();

@@ -389,17 +389,16 @@ impl IO for FMGBinder {
         })
     }
 
-    fn into_writer(&mut self) -> Result<BinaryWriter, BinaryWriterError> {
-        let mut writer = BinaryWriter::default();
+    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError> {
         let mut bnd = BND4 {
             header: self.header.clone(),
             entries: self.iter_mut()
                 .map(|e| e.to_entry())
                 .collect::<Result<Vec<_>, _>>()?
         };
-        bnd.to_writer(&mut writer)?;
+        bnd.to_writer(writer)?;
 
-        Ok(writer)
+        Ok(())
     }
 }
 

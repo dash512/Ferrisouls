@@ -138,9 +138,7 @@ impl IO for BNDEntry {
     }
 
     // Writes only the file data and fills the offset reserved by header.to_writer().
-    fn into_writer(&mut self) -> Result<BinaryWriter, BinaryWriterError> {
-        let mut writer = BinaryWriter::new(false, false); // TODO: is this right?
-        
+    fn to_writer(&mut self, writer: &mut BinaryWriter) -> Result<(), BinaryWriterError> {        
         let pos = writer.position() as u32;
         writer.fill::<u32>(format!("FileOffset{}", self.header.slot), pos)?;
 
@@ -149,7 +147,7 @@ impl IO for BNDEntry {
 
         writer.write_bytes(&self.data)?;
 
-        Ok(writer)
+        Ok(())
     }
 }
 
