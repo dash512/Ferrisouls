@@ -390,19 +390,17 @@ impl<'a> BinaryReader<'a> {
     }
 
     ///Asserts that value returned by given closure `f` is in array `values`. Returns which value matched, else error.
-    pub fn matches<R: Readable>(
+    pub fn matches<R: PartialEq<R> + Debug>(
         &mut self,
         f: impl FnOnce(&mut Self) -> Result<R>,
         values: &[R]
-    ) -> Result<R> 
-    where R: PartialEq<R> + Debug + Clone {
+    ) -> Result<R> {
         let read = f(self)?;
-        for v in values {
-            if *v == read {
-                return Ok(v.clone())
-            }
+        if values.contains(&read) {
+            Ok(read)
+        } else {
+            Err(format!("Match failed! `{:?}` was not in asserted array: `{:?}`", read, values).into())
         }
-        Err(format!("Match failed! `{:?}` was not in asserted array: `{:?}`", read, values).into())
     }
 
     //region Integers & floats

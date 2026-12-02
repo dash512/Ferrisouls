@@ -140,6 +140,10 @@ impl BinaryWriter {
         self.data.extend_from_slice(data.as_ref());
     }
 
+    pub fn take_slice(&self, range: std::ops::Range<usize>) -> Vec<u8> {
+        Vec::from(&self.data[range])
+    }
+
     //region Position
 
     #[inline]

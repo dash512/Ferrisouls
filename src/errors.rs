@@ -10,9 +10,6 @@ use thiserror::Error;
 /// `Result` that defaults to [`FerrisoulsError`].
 pub type Result<T, E = FerrisoulsError> = std::result::Result<T, E>;
 
-// ------------------------------------------------------------------------------------------------
-// Context
-// ------------------------------------------------------------------------------------------------
 
 /// Wraps an error with a description of what was being attempted.
 pub trait AddContext: Sized {
@@ -48,36 +45,6 @@ result_context!(Context => FerrisoulsError, context, with_context);
 result_context!(ReadContext => BinaryReaderError, read_context, with_read_context);
 result_context!(WriteContext => BinaryWriterError, write_context, with_write_context);
 
-// ------------------------------------------------------------------------------------------------
-// FormatError
-// ------------------------------------------------------------------------------------------------
-
-/// Errors about pixel formats themselves (as opposed to data in a format).
-#[derive(Debug, Clone, PartialEq, Eq, Error)]
-pub enum FormatError {
-    #[error("DXGI format not found")]
-    NotFound,
-
-    #[error("{0} is a planar format, which needs a specific implementation")]
-    Planar(String),
-
-    #[error("{0} isn't supported for this operation")]
-    Unsupported(String),
-}
-
-impl FormatError {
-    pub fn planar(format: impl Into<String>) -> Self {
-        Self::Planar(format.into())
-    }
-
-    pub fn unsupported(format: impl Into<String>) -> Self {
-        Self::Unsupported(format.into())
-    }
-}
-
-// ------------------------------------------------------------------------------------------------
-// FerrisoulsError
-// ------------------------------------------------------------------------------------------------
 
 /// Top-level error returned by the Ferrisouls library.
 ///
@@ -163,9 +130,29 @@ impl From<TryFromIntError> for FerrisoulsError {
 }
 
 
-// ------------------------------------------------------------------------------------------------
-// DCXError
-// ------------------------------------------------------------------------------------------------
+/// Errors about pixel formats themselves (as opposed to data in a format).
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
+pub enum FormatError {
+    #[error("DXGI format not found")]
+    NotFound,
+
+    #[error("{0} is a planar format, which needs a specific implementation")]
+    Planar(String),
+
+    #[error("{0} isn't supported for this operation")]
+    Unsupported(String),
+}
+
+impl FormatError {
+    pub fn planar(format: impl Into<String>) -> Self {
+        Self::Planar(format.into())
+    }
+
+    pub fn unsupported(format: impl Into<String>) -> Self {
+        Self::Unsupported(format.into())
+    }
+}
+
 
 /// Errors encountered while processing DCX data.
 #[derive(Debug, Error)]
@@ -236,9 +223,6 @@ impl From<String> for DCXError {
     }
 }
 
-// ------------------------------------------------------------------------------------------------
-// SwizzleError
-// ------------------------------------------------------------------------------------------------
 
 /// Errors related to texture de/swizzling.
 #[derive(Debug, Error)]
@@ -269,9 +253,6 @@ impl From<String> for SwizzleError {
     }
 }
 
-// ------------------------------------------------------------------------------------------------
-// BinaryReaderError
-// ------------------------------------------------------------------------------------------------
 
 /// Errors encountered while reading binary data.
 #[derive(Debug, Error)]
@@ -437,9 +418,6 @@ impl From<FerrisoulsError> for BinaryReaderError {
     }
 }
 
-// ------------------------------------------------------------------------------------------------
-// BinaryWriterError
-// ------------------------------------------------------------------------------------------------
 
 /// Errors encountered while writing binary data.
 #[derive(Debug, Error)]

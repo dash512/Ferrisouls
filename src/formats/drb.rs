@@ -539,7 +539,7 @@ fn read_keyed_block<T>(
         let offset = (reader.position() - start) as u32;
         map.insert(offset, read_item(reader)?);
     }
-    reader.set_position(start + size as u64);
+    reader.set_position(start + size as u64)?;
     Ok(map)
 }
 
@@ -554,14 +554,14 @@ fn read_list_block<T>(
     for _ in 0..count {
         list.push(read_item(reader)?);
     }
-    reader.set_position(start + size as u64);
+    reader.set_position(start + size as u64)?;
     Ok(list)
 }
 
 ///Records a block's data start and skips past it. Its parents read items by stepping in.
 fn skip_block(reader: &mut BinaryReader, name: &str) -> Result<u64, BinaryReaderError> {
     let (start, _count, size) = read_block_header(reader, name)?;
-    reader.set_position(start + size as u64);
+    reader.set_position(start + size as u64)?;
     Ok(start)
 }
 
