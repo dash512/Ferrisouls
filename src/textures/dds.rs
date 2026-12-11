@@ -557,14 +557,12 @@ impl DDS {
             None
         };
 
-        Ok(
-            Self {
-                header,
-                dx10_header: dx10_header,
-                data: Vec::<u8>::new(),
-                dcx_type: DCXType::Null
-            }
-        )
+        Ok(Self {
+            header,
+            dx10_header: dx10_header,
+            data: Vec::<u8>::new(),
+            dcx_type: DCXType::Null
+        })
         
     }
 
@@ -574,16 +572,6 @@ impl DDS {
             Some(mut h) => h.to_writer(writer)?,
             None => {}
         }
-        Ok(())
-    }
-
-    pub fn to_file(&mut self, path: &Path) -> Result<(), BinaryWriterError> where Self: Sized {
-        let mut file = File::create_new(path)
-            ?;
-
-        file.write_all(&self.to_bytes()?)
-            ?;
-
         Ok(())
     }
 

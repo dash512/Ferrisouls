@@ -67,11 +67,7 @@ pub trait IO {
 
     ///Writes self as bytes to a specified path, raises error if the file already exists.
     fn to_file(&mut self, path: &Path) -> Result<(), BinaryWriterError> {
-        let bytes = self.to_bytes()?;
-        let mut file = File::create_new(path)?;
-
-        file.write_all(&bytes)?;
-
+        crate::files::checked_write(&self.to_bytes()?, path)?;
         Ok(())
     }
 
@@ -81,12 +77,9 @@ pub trait IO {
     /// 
     /// Function could call Oodle for DCX_KRAK compression. Safety cannot be guaranteed for an external library.
     unsafe fn write(&mut self, path: &Path, settings: CompressSettings) -> Result<(), BinaryWriterError> {
-        let bytes = self.to_bytes()?;
-        let compressed = unsafe { Compress::raw(&bytes, &settings) }?;
+        let compressed = unsafe { Compress::raw(&self.to_bytes()?, &settings) }?;
 
-        let mut file = File::create_new(path)?;
-        file.write_all(&compressed)?;
-
+        crate::files::checked_write(&compressed, path)?;
         Ok(())
     }
 
@@ -154,11 +147,8 @@ pub trait SplitIO {
     fn to_files(&mut self, bhd_path: &Path, bdt_path: &Path) -> Result<(), BinaryWriterError> {
         let (bhd_bytes, bdt_bytes) = self.to_bytes()?;
 
-        let mut bhd_file = File::create_new(bhd_path)?;
-        let mut bdt_file = File::create_new(bdt_path)?;
-
-        bhd_file.write_all(&bhd_bytes)?;
-        bdt_file.write_all(&bdt_bytes)?;
+        crate::files::checked_write(&bhd_bytes, bhd_path)?;
+        crate::files::checked_write(&bdt_bytes, bdt_path)?;
 
         Ok(())
     }
@@ -174,11 +164,8 @@ pub trait SplitIO {
         let bhd_compressed = unsafe { Compress::raw(&bhd_bytes, &bhd_settings) }?;
         let bdt_compressed = unsafe { Compress::raw(&bdt_bytes, &bdt_settings) }?;
 
-        let mut bhd_file = File::create_new(bhd_path)?;
-        let mut bdt_file = File::create_new(bdt_path)?;
-
-        bhd_file.write_all(&bhd_compressed)?;
-        bdt_file.write_all(&bdt_compressed)?;
+        crate::files::checked_write(&bhd_compressed, bhd_path)?;
+        crate::files::checked_write(&bdt_compressed, bdt_path)?;
 
         Ok(())
     }
