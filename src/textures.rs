@@ -32,7 +32,7 @@ pub mod ktx2;
 /// 
 /// ## Safety:
 /// 
-/// This function loads BND4s, which are likely in KRAK format and thus need oo2core loaded. Safety cannot be guaranteed for 
+///This function loads BND4s, which are likely in KRAK format and thus need oo2core loaded. Safety cannot be guaranteed for 
 /// an external library.
 pub unsafe fn dump_icons_dds(tpf_path: &Path, sblyt_path: &Path, output_dir: &Path) -> Result<(), crate::errors::FerrisoulsError> {
     use crate::{binary::IO, binders::Binder};
@@ -83,8 +83,9 @@ pub unsafe fn dump_icons_dds(tpf_path: &Path, sblyt_path: &Path, output_dir: &Pa
 
                     //create new dds using cropped bytes from the original
                     let mut icon = dds.crop(sub.x, sub.y, sub.width, sub.height)?;
+                    let file_name = format!("{}.dds", sub.name.replace(".png", ""));
                     //write dds file to the parent folder
-                    icon.to_file(&texture_dir.join(format!("{}.dds", sub.name.replace(".png", ""))))?;
+                    icon.to_file(&texture_dir.join(file_name))?;
                 }
             }
         }
@@ -97,7 +98,7 @@ pub unsafe fn dump_icons_dds(tpf_path: &Path, sblyt_path: &Path, output_dir: &Pa
 /// 
 /// ## Safety:
 /// 
-/// This function loads BND4s, which are likely in KRAK format and thus need oo2core loaded. Safety cannot be guaranteed for 
+///This function loads BND4s, which are likely in KRAK format and thus need oo2core loaded. Safety cannot be guaranteed for 
 /// an external library.
 pub unsafe fn dump_atlases(tpf_path: &Path, output_dir: &Path) -> Result<(), crate::errors::FerrisoulsError> {
     use crate::{binary::IO, binders::Binder};
@@ -110,7 +111,11 @@ pub unsafe fn dump_atlases(tpf_path: &Path, output_dir: &Path) -> Result<(), cra
     let (tpf, _) = unsafe { TPF::read(tpf_path)? };
 
     for tex in tpf.iter() {
-        tex.to_dds()?.to_file(&output_dir.join(tex.name.clone()).with_extension("dds"))?;
+        let file_path = &output_dir.join(tex.name.clone())
+            .with_extension("dds");
+
+        tex.to_dds()?
+            .to_file(file_path)?;
     }
     Ok(())
 }
