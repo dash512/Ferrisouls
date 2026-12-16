@@ -1,11 +1,11 @@
 //! Module for certain handling of directories and files
 
-use std::{fs::File, io::Write, path::{Path, PathBuf}};
+use std::{ffi::OsStr, fs::File, io::Write, path::{Path, PathBuf}};
 
 
 ///Returns all files in directory `dir` which match predicate `f(file)`.
 pub fn get_files_by(
-    dir: PathBuf,
+    dir: &Path,
     f: impl Fn(&str) -> bool
 ) -> Vec<PathBuf> {
     let mut files = Vec::new();
@@ -49,5 +49,16 @@ pub fn checked_write(
         }
     }
     std::fs::write(path, data)
+}
+
+
+///Returns `true` if the given `path` contains `sequence` at any point in its length.
+/// 
+/// For example, `path/to/my/file` contains `"to/my"`, but not `"your/file"`.
+pub fn path_has_sequence(path: &Path, sequence: &[&str]) -> bool {
+    path.iter()
+        .collect::<Vec<&OsStr>>()
+        .windows(sequence.len())
+        .any(|w| w==sequence)
 }
 
