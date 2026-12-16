@@ -17,10 +17,11 @@ use crate::errors::{BinaryReaderError, BinaryWriterError, FerrisoulsError};
 
 
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum FMGVersion {
     DES = 0, //DeS
     DS1 = 1, // DS1/2
+    #[default]
     DS3 = 2 //DS3/BB
 }
 
@@ -46,7 +47,7 @@ impl FMGVersion {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Default, Clone)]
 pub struct FMGEntry {
     pub id: usize,
     pub text: String
@@ -61,7 +62,7 @@ impl BinderEntry for FMGEntry {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Default)]
 pub struct FMG {
     name: Option<String>, // not serialized, used for convenience
     version: FMGVersion, 
@@ -370,7 +371,7 @@ impl std::fmt::Display for FMG {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Default, Clone)]
 pub struct FMGBinder {
     header: BND4Header,
     entries: Vec<FMG>

@@ -37,7 +37,7 @@ pub mod instruction {
     }
 
 
-    #[derive(Debug, Default)]
+    #[derive(Debug, Default, Clone)]
     pub struct Instruction {
         ///bank containing this instruction
         pub bank: u32,
@@ -293,7 +293,7 @@ impl IO for Layer {
 }
 
 
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
+#[derive(Debug, PartialEq, Eq, Default, PartialOrd, Ord, Clone, Copy)]
 pub enum EMEVDVersion {
     ///Dark Souls 1/2 on PC
     DS,
@@ -306,12 +306,14 @@ pub enum EMEVDVersion {
     ///DS3; all platforms
     DS3,
     ///Sekiro; all platforms
+    #[default]
     SDT
 }
 
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
+#[derive(Debug, PartialEq, Eq, Default, PartialOrd, Ord, Clone, Copy)]
 pub enum RestBehaviourType {
     ///No effect.
+    #[default]
     Default = 0,
     ///Restarts event on rest.
     Restart = 1,
@@ -350,6 +352,7 @@ pub struct Offsets {
     pub strings: u64
 }
 
+#[derive(Debug, Default, Clone)]
 pub struct Event {
     id: usize,
     name: Option<String>,
@@ -475,6 +478,7 @@ impl BinderEntry for Event {
 }
 
 
+#[derive(Debug, Default, Clone)]
 pub struct EMEVD {
     pub version: EMEVDVersion,
 

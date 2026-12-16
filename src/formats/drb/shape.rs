@@ -4,7 +4,7 @@ use crate::formats::drb::DRBVersion;
 use bitflags::bitflags;
 
 
-#[derive(Debug, Default, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum ShapeType {
     Dialog,
     GouraudFrame,
@@ -170,7 +170,7 @@ impl TxtType {
 
 
 ///Describes the appearance of a UI element.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Shape {
     pub shape_type: ShapeType,
     pub type_offset: u32,
@@ -258,7 +258,7 @@ impl Shape {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub enum ShapeBody {
     Dialog(Dialog),
     GouraudFrame(GouraudFrame),
@@ -313,7 +313,7 @@ impl ShapeBody {
 
 
 ///Displays the region of a Texture.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct SpriteBase {
     index: u16,
 
@@ -358,7 +358,7 @@ impl IO for SpriteBase {
 
 
 ///Displays a texture region with color tinting.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Sprite {
     pub base: SpriteBase,
     /// Index of a color in the menu color param, or 0 to use the custom color.
@@ -390,7 +390,7 @@ impl IO for Sprite {
 
 
 ///Displays a texture region with color interpolated between each corner.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct GouraudSprite {
     pub base: SpriteBase,
     pub top_left_color: Color,
@@ -437,7 +437,7 @@ impl IO for GouraudSprite {
 // ---------------------------------------------------------------------------
 
 ///Unknown optional structure of Dialog.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct DialogUnknownA {
     pub unk00: i16,
     pub unk02: i16,
@@ -462,7 +462,7 @@ impl IO for DialogUnknownA {
 
 
 ///Displays another referenced group of elements.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Dialog {
     /// Index of the Dlg referenced by this element, in the parent DRB's Dlg list.
     pub dlg_index: i16,
@@ -545,7 +545,7 @@ impl Dialog {
 
 
 ///A rectangular frame with color interpolated between each corner.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct GouraudFrame {
     pub blend_mode: BlendMode,
     pub thickness: u8,
@@ -600,7 +600,7 @@ impl GouraudFrame {
 }
 
 ///A rectangle with color interpolated between each corner.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct GouraudRect {
     pub blend_mode: BlendMode,
 
@@ -656,7 +656,7 @@ impl GouraudRect {
 
 
 ///Unknown.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Mask {
     /// Unknown. Offset into the string table is kept so it can be written back.
     pub dlgo_name: String,
@@ -702,7 +702,7 @@ impl IO for Mask {
 
 
 ///A rectangular frame with a solid color.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct MonoFrame {
     pub blend_mode: BlendMode,
     pub thickness: u8,
@@ -744,7 +744,7 @@ impl MonoFrame {
 }
 
 ///A rectangle with a solid color.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct MonoRect {
     pub blend_mode: BlendMode,
     /// Index of a color in the menu color param, or 0 to use the custom color.
@@ -789,7 +789,7 @@ impl MonoRect {
 
 
 ///Unknown structure only observed in Shadow Assault: Tenchu.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct TextUnknownB {
     pub unk00: i32,
     /// Always 0xFF.
@@ -825,7 +825,7 @@ impl IO for TextUnknownB {
 }
 
 ///Unknown structure that is always present on text in practice.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct TextUnknownA {
     /// Always 0.
     pub unk00: i32,
@@ -855,7 +855,7 @@ impl IO for TextUnknownA {
 }
 
 ///Extra fields that only ScrollText has
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ScrollParams {
     pub unk_x00: i16,
     pub unk_x02: i16,
@@ -897,7 +897,7 @@ impl IO for ScrollParams {
 
 /// Either a fixed text or scrolling text element.
 /// `scroll` is `Some` for ScrollText and `None` for Text.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct TextBase {
     pub blend_mode: BlendMode,
     /// Distance between each line of text.
@@ -1037,7 +1037,7 @@ impl TextBase {
 
 
 /// Unknown.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ScriptCtrlDialog {
     pub unk00: i16,
     /// Always 0.

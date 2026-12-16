@@ -3,6 +3,8 @@
 use crate::{binary::{BinaryReader, BinaryWriter, IO}, binders::{Binder, BinderEntry}, errors::{BinaryReaderError, BinaryWriterError}};
 
 use crate::formats::emevd::EMEVDVersion;
+
+#[derive(Debug, Default, Clone)]
 pub struct EMELD {
     pub version: EMEVDVersion,
     pub events: Vec<EventName>
@@ -142,6 +144,8 @@ impl Binder for EMELD {
     fn entries_mut(&mut self) -> &mut Vec<Self::Entry> { &mut self.events }
 }
 
+
+#[derive(Debug, Default, Clone)]
 pub struct EventName {
     pub id: usize,
     pub name: String

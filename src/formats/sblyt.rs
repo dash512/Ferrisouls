@@ -46,7 +46,7 @@ use xmlwriter::{Indent, Options, XmlWriter};
 
 
 ///Represents a single SubTexture entry in a layout XML
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Subtexture {
     pub name: String,
 
@@ -141,7 +141,7 @@ impl Subtexture {
 
 
 ///Represents a `.layout` file inside a BND4
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Layout {
     pub _header: BND4EntryHeader, // used when repacking the layout
 
@@ -294,7 +294,7 @@ impl std::fmt::Display for Layout {
 
 
 ///Essentially just a BND4, defined here for QoL
-#[derive(Debug)]
+#[derive(Debug, Default, Clone)]
 pub struct LayoutBinder {
     pub header: BND4Header,
     pub entries: Vec<Layout>

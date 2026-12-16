@@ -14,7 +14,7 @@ use crate::textures::dxgi::DxgiFormat;
 use crate::textures::image::ImageFormat;
 
 
-#[derive(Debug, Copy, Clone, PartialEq)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum TPFPlatform {
     PC = 0,
     Xbox360 = 1,
@@ -146,7 +146,7 @@ pub struct TPFTextureHeader {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct TPFTexture {
     pub name: String,
     pub format: u8, //default 1
@@ -599,7 +599,7 @@ impl std::fmt::Display for TPFTexture {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct TPF {
     _magic: [u8;4], // asserted b"TPF\0"
 

@@ -10,7 +10,7 @@ use super::{control::Control, shape::Shape};
 pub const DLGO_SIZE: u32 = 0x20;
 
 ///An individual UI element.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Dlgo {
     /// The name of the element.
     pub name: String,
@@ -80,7 +80,7 @@ impl BinderEntry for Dlgo {
 
 
 ///A group of UI elements, which is itself a UI element.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Dlg {
     /// The group's own name, shape, and control.
     pub base: Dlgo,

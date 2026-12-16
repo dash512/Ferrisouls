@@ -10,7 +10,7 @@ pub const ANIO_SIZE: u32 = 0x10;
 pub const SCDK_SIZE: u32 = 0x20;
 pub const SCDO_SIZE: u32 = 0x10;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Anik {
     pub name: String,
     pub name_offset: u32,
@@ -70,7 +70,7 @@ impl BinderEntry for Anik {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 ///Anios do not have an identity and thus functions such as `Anim::find()` will never match.
 pub struct Anio {
     pub unk00: u32,
@@ -117,7 +117,7 @@ impl Binder for Anio {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 ///Anios do not have an identity and thus functions such as `Anim::find()` will never match.
 pub struct Anim {
     pub name: String,
@@ -194,7 +194,7 @@ impl Binder for Anim {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Scdk {
     pub name: String,
     pub name_offset: u32,
@@ -256,7 +256,7 @@ impl BinderEntry for Scdk {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Scdo {
     pub name: String,
     pub name_offset: u32,
@@ -302,7 +302,7 @@ impl Binder for Scdo {
 }
 
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Scdl {
     pub name: String,
     pub name_offset: u32,

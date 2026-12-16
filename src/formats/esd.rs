@@ -49,7 +49,7 @@ mod helpers {
 }
 use helpers::*;
 
-#[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Default, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ESDVersion {
     ///DS1/DSR
     DS1,
@@ -170,7 +170,7 @@ fn write_command_list(
 
 
 ///Represents a transition between states when certain conditions are met.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Condition {
     ///The ID of the state to enter if the condition passes, or None if subconditions are present.
     pub target_state: Option<i64>,
@@ -336,7 +336,7 @@ impl Condition {
 
 
 ///A node in the state graph.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct State {
     ///Possible transitions to other states.
     pub conditions: Vec<ConditionRef>,
@@ -440,7 +440,7 @@ impl State {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ESD {
     pub name: Option<String>,
     pub version: ESDVersion,

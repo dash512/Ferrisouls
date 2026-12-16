@@ -17,7 +17,7 @@ pub mod dlg;
 pub mod shape;
 pub mod unknowns;
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct DRBTexture {
     pub name: String,
     pub name_offset: u32,
@@ -61,7 +61,7 @@ pub enum DRBVersion {
 }
 
 
-#[derive(Default)]
+#[derive(Debug, Default, Clone)]
 pub struct DRB {
     pub version: DRBVersion,
     /// True for PS3/X360, false otherwise.

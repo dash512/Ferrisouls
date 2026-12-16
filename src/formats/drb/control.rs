@@ -66,7 +66,7 @@ impl ControlType {
 
 
 /// Determines the behavior of a UI element.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Control {
     ///Type-specific data. The control's type is derived from this.
     pub body: ControlBody,
@@ -113,7 +113,7 @@ impl Control {
 }
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum ControlBody {
     ScrollTextDummy(ScrollTextDummy),
     HelpItem(HelpItem),
