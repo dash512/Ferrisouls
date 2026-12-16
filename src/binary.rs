@@ -67,7 +67,7 @@ pub trait IO {
 
     ///Writes self as bytes to a specified path, raises error if the file already exists.
     fn to_file(&mut self, path: &Path) -> Result<(), BinaryWriterError> {
-        crate::files::checked_write(&self.to_bytes()?, path)?;
+        crate::files::checked_write(path, &self.to_bytes()?)?;
         Ok(())
     }
 
@@ -79,7 +79,7 @@ pub trait IO {
     unsafe fn write(&mut self, path: &Path, settings: CompressSettings) -> Result<(), BinaryWriterError> {
         let compressed = unsafe { Compress::raw(&self.to_bytes()?, &settings) }?;
 
-        crate::files::checked_write(&compressed, path)?;
+        crate::files::checked_write(path, &compressed)?;
         Ok(())
     }
 
@@ -147,8 +147,8 @@ pub trait SplitIO {
     fn to_files(&mut self, bhd_path: &Path, bdt_path: &Path) -> Result<(), BinaryWriterError> {
         let (bhd_bytes, bdt_bytes) = self.to_bytes()?;
 
-        crate::files::checked_write(&bhd_bytes, bhd_path)?;
-        crate::files::checked_write(&bdt_bytes, bdt_path)?;
+        crate::files::checked_write(bhd_path, &bhd_bytes)?;
+        crate::files::checked_write(bdt_path, &bdt_bytes)?;
 
         Ok(())
     }
@@ -164,8 +164,8 @@ pub trait SplitIO {
         let bhd_compressed = unsafe { Compress::raw(&bhd_bytes, &bhd_settings) }?;
         let bdt_compressed = unsafe { Compress::raw(&bdt_bytes, &bdt_settings) }?;
 
-        crate::files::checked_write(&bhd_compressed, bhd_path)?;
-        crate::files::checked_write(&bdt_compressed, bdt_path)?;
+        crate::files::checked_write(bhd_path, &bhd_compressed)?;
+        crate::files::checked_write(bdt_path, &bdt_compressed)?;
 
         Ok(())
     }

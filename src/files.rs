@@ -39,8 +39,8 @@ pub fn get_files_by(
 ///Thus, after running this function, `file.ext` will be the given `data`, and `file.ext.bak` will be the oldest
 /// backup.
 pub fn checked_write(
-    data: &[u8],
-    path: &Path
+    path: &Path,
+    data: &[u8]
 ) -> std::io::Result<()> {
     if path.try_exists()? {
         let to = path.with_added_extension("bak");

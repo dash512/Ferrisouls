@@ -376,13 +376,13 @@ impl DRB {
 
     ///Writes self as bytes to a specified path, raises error if the file already exists.
     pub fn to_file(&mut self, path: &Path) -> Result<(), BinaryWriterError> {
-        Ok(crate::files::checked_write(&self.to_bytes()?, path)?)
+        Ok(crate::files::checked_write(path, &self.to_bytes()?)?)
     }
 
     ///Similar to `to_file` but compresses the output with given `CompressSettings`.
     pub unsafe fn write(&mut self, path: &Path, settings: CompressSettings) -> Result<(), BinaryWriterError> {
         let compressed = unsafe { Compress::raw(&self.to_bytes()?, &settings) }?;
-        crate::files::checked_write(&compressed, path)?;
+        crate::files::checked_write(path, &compressed)?;
 
         Ok(())
     }
