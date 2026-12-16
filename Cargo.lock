@@ -3,35 +3,6 @@
 version = 4
 
 [[package]]
-name = "Ferrisouls"
-version = "0.1.0"
-dependencies = [
- "aes",
- "bcdec_rs",
- "bitflags",
- "byteorder",
- "cbc",
- "cipher",
- "encoding_rs",
- "flate2",
- "hex-literal",
- "intel_tex_2",
- "keyvalues-parser",
- "libloading",
- "md-5",
- "png",
- "primes",
- "rand",
- "regex",
- "roxmltree",
- "thiserror",
- "winreg",
- "xmlwriter",
- "zerocopy",
- "zstd",
-]
-
-[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -218,6 +189,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
 dependencies = [
  "simd-adler32",
+]
+
+[[package]]
+name = "ferrisouls"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "bcdec_rs",
+ "bitflags",
+ "byteorder",
+ "cbc",
+ "cipher",
+ "encoding_rs",
+ "flate2",
+ "hex-literal",
+ "intel_tex_2",
+ "keyvalues-parser",
+ "libloading",
+ "md-5",
+ "png",
+ "primes",
+ "rand",
+ "regex",
+ "roxmltree",
+ "thiserror",
+ "winreg",
+ "xmlwriter",
+ "zerocopy",
+ "zstd",
 ]
 
 [[package]]

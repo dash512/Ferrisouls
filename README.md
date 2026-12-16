@@ -88,4 +88,4 @@ Huge thanks and respects to everyone who worked on these projects:
 
 
 ## Licensing
-This project is licensed under [GPL-3.0](https://github.com/dash512/Ferrisouls/blob/master/LICENSE) due to how reliant it is on SoulsFormatsNEXT.
+This project is licensed under [GPL-3.0](https://github.com/dash512/ferrisouls/blob/master/LICENSE) due to how reliant it is on SoulsFormatsNEXT.
