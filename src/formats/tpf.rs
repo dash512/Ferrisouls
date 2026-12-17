@@ -601,8 +601,6 @@ impl std::fmt::Display for TPFTexture {
 
 #[derive(Debug, Clone)]
 pub struct TPF {
-    _magic: [u8;4], // asserted b"TPF\0"
-
     pub _data_size: usize,
     pub file_count: usize,
 
@@ -610,23 +608,19 @@ pub struct TPF {
     pub tpf_flags: u8, // asserted [0, 1, 2, 3]
     pub encoding: u8, // asserted [0, 1, 2] where: 2 == UTF-16, 0/1 == shift_jis_2004
 
-    _pad1: u8, // b'\0'
-
-    pub textures: Vec<TPFTexture>,
+    pub textures: Vec<TPFTexture>
 }
 
 impl Default for TPF {
     /// Creates an empty TPF configured for DS3.
     fn default() -> Self {
         Self { 
-            _magic: *b"TPF\0",
             _data_size: 0,
             file_count: 0,
             textures: Vec::new(), 
             platform: TPFPlatform::PC,
             encoding: 1, 
-            tpf_flags: 3,
-            _pad1: b'\0'
+            tpf_flags: 3
         }
     }
 }
@@ -634,14 +628,12 @@ impl Default for TPF {
 impl TPF {
     pub fn new(platform: TPFPlatform, flags: u8, encoding: u8, textures: Vec<TPFTexture>) -> Self {
         Self { 
-            _magic: *b"TPF\0",
             _data_size: 0,
             file_count: textures.len(),
             textures,
             platform,
             encoding,
-            tpf_flags: flags,
-            _pad1: b'\0'
+            tpf_flags: flags
         }
     }
 
