@@ -85,7 +85,6 @@ pub struct DxgiFormat {
     info: FormatInfo
 }
 
-
 impl DxgiFormat {
     //-.-..-.-.-.-.-.-.-.-.-.--.-.-.-.-.-.-.-.-..--.-.-.-.-.-.-.-.-.-.-.-
     // Type def start
@@ -2202,6 +2201,12 @@ impl DxgiFormat {
 impl Default for DxgiFormat {
     fn default() -> Self {
         Self::UNKNOWN
+    }
+}
+
+impl std::fmt::Display for DxgiFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
     }
 }
 

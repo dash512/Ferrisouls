@@ -809,6 +809,8 @@ pub enum CompressSettings {
     DFLT(DCXType, u32),
     ///Zstd compression. Requires compression level in the range `1i32..22i32`
     ZSTD(i32),
+    ///Zlib compression.
+    ZLIB,
     ///Deflate (Zlib) compression with DCP header. Requires compression level in the range `0u32..9u32`
     DCPDFLT(u32),
     ///Chunked deflate (Zlib) compression with a DCP header.
@@ -821,6 +823,23 @@ pub enum CompressSettings {
 }
 
 impl CompressSettings {
+    pub fn default(dcx_type: DCXType) -> Self {
+        match dcx_type {
+            DCXType::Null => Self::Null,
+            DCXType::Unknown => Self::Unknown,
+            DCXType::DCP_DFLT => Self::DCPDFLT(9),
+            DCXType::DCP_EDGE => Self::DCPEDGE,
+            DCXType::DCX_EDGE => Self::DCXEDGE,
+            DCXType::DCX_ZSTD => Self::ZSTD(15),
+            DCXType::DCX_DFLT_10000_24_9 => Self::DFLT(DCXType::DCX_DFLT_10000_24_9, 9),
+            DCXType::DCX_DFLT_10000_44_9 => Self::DFLT(DCXType::DCX_DFLT_10000_44_9, 9),
+            DCXType::DCX_DFLT_11000_44_8 => Self::DFLT(DCXType::DCX_DFLT_11000_44_8, 9),
+            DCXType::DCX_DFLT_11000_44_9 => Self::DFLT(DCXType::DCX_DFLT_11000_44_9, 9),
+            DCXType::DCX_DFLT_11000_44_9_15 => Self::DFLT(DCXType::DCX_DFLT_11000_44_9_15, 9),
+            DCXType::DCX_KRAK => Self::Oodle(OodleSettings::KRAK),
+            DCXType::Zlib => Self::ZLIB
+        }
+    }
     pub fn dcx_type(&self) -> DCXType {
         match self {
             Self::Unknown => DCXType::Unknown,
@@ -830,7 +849,8 @@ impl CompressSettings {
             Self::DCPDFLT(_) => DCXType::DCP_DFLT,
             Self::ZSTD(_) => DCXType::DCX_ZSTD,
             Self::Oodle(_) => DCXType::DCX_KRAK,
-            Self::DFLT(d,_) => *d
+            Self::DFLT(d,_) => *d,
+            Self::ZLIB => DCXType::Zlib
         }
     }
 }
@@ -1428,6 +1448,10 @@ impl Compress {
 
             CompressSettings::ZSTD(lvl) => {
                 Self::dcx_zstd(raw_buffer, *lvl)?
+            }
+
+            CompressSettings::ZLIB => {
+                return Self::zlib(raw_buffer);
             }
 
             CompressSettings::DCXEDGE => {
